@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad 4 — Consumo de APIs REST</title>
+<style>
+:root{
+  --bg:#f5f7fb; --card:#fff; --text:#1f2937; --muted:#64748b;
+  --primary:#2563eb; --primary2:#1d4ed8; --border:#e2e8f0;
+  --code:#111827; --accent:#eff6ff; --success:#ecfdf5; --warn:#fffbeb; --rose:#fef2f2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;padding:42px 28px}
+header .wrap{max-width:1200px;margin:auto}
+h1{font-size:clamp(2rem,4vw,3.2rem);margin:0 0 8px}
+header p{font-size:1.1rem;max-width:880px;margin:0;opacity:.94}
+.layout{max-width:1200px;margin:auto;display:grid;grid-template-columns:270px 1fr;gap:26px;padding:26px 18px}
+nav{position:sticky;top:18px;align-self:start;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;max-height:calc(100vh - 36px);overflow:auto}
+nav h3{margin:4px 0 10px}
+nav a{display:block;color:#334155;text-decoration:none;padding:7px 8px;border-radius:7px;font-size:.93rem}
+nav a:hover{background:var(--accent);color:var(--primary)}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:22px;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+h2{color:#1e3a8a;margin-top:0;border-bottom:2px solid #dbeafe;padding-bottom:8px}
+h3{color:#334155}
+.code-wrap{position:relative;margin:16px 0}
+pre{background:var(--code);color:#e5e7eb;padding:20px;border-radius:10px;overflow:auto;font-family:Consolas,Monaco,monospace;font-size:.93rem;line-height:1.5}
+.copy{position:absolute;right:10px;top:10px;background:#374151;color:white;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+.result{background:#f8fafc;border-left:4px solid #94a3b8;padding:12px 16px;margin:10px 0;border-radius:4px}
+.note,.tip,.warning{padding:15px 18px;border-radius:9px;margin:16px 0}
+.note{background:var(--accent);border-left:4px solid var(--primary)}
+.tip{background:var(--success);border-left:4px solid #10b981}
+.warning{background:var(--warn);border-left:4px solid #f59e0b}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}
+th{background:#eff6ff}
+.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:999px;padding:4px 10px;font-size:.82rem;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{border:1px solid var(--border);padding:17px;border-radius:10px;background:#fafcff}
+.diagram{background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:18px;text-align:center;font-family:Consolas,monospace;white-space:pre-wrap}
+.exercise{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:16px;margin:12px 0}
+ul,ol{padding-left:22px}
+code{font-family:Consolas,Monaco,monospace;font-size:.92em;background:#f1f5f9;padding:1px 5px;border-radius:4px}
+pre code{background:transparent;padding:0;color:inherit}
+.fig{max-width:100%;border:1px solid var(--border);border-radius:10px;margin:12px 0}
+.api-illustration{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;margin:16px 0;padding:18px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px}
+.api-step{padding:16px 12px;text-align:center;background:#fff;border:1px solid #dbeafe;border-radius:10px}
+.api-step strong{display:block;color:#1e40af;margin-bottom:6px}
+.api-step span{display:block;color:#475569;font-size:.92rem}
+.api-arrow{text-align:center;color:#2563eb;font-size:1.4rem;font-weight:bold;align-self:center}
+.api-reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.api-reason{padding:16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px}
+.api-reason strong{display:block;color:#1e40af;margin-bottom:6px}
+.api-reason p{margin:0;color:#475569}
+@media(max-width:600px){.api-illustration,.api-reasons{grid-template-columns:1fr}.api-arrow{transform:rotate(90deg)}}
+footer{background:#0f172a;color:#cbd5e1;padding:30px 18px;margin-top:30px}
+footer .wrap{max-width:1200px;margin:auto}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ nav{position:relative;top:auto;max-height:360px}
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<span class="badge">Guía de estudio · Web I · Gestión 2-2026 · Unidad 4</span>
+<h1>Consumo de APIs REST</h1>
+<p>Guía para el estudiante: qué es una API, JSON, Fetch, verbos HTTP, CRUD, MockAPI y cómo usar la IA sin saltarse las bases. Ing. Edwin Aguilar Verduguez · Universidad Privada del Valle · Santa Cruz.</p>
+</div>
+</header>
+
+<div class="layout">
+<nav>
+<h3>Contenido</h3>
+<a href="#inicio">Inicio y objetivo</a>
+<a href="#s01">1. Qué es una API REST</a>
+<a href="#s02">2. Ciclo request / response</a>
+<a href="#s03">3. JSON</a>
+<a href="#s04">4. Fetch, async y await</a>
+<a href="#s05">5. Métodos HTTP</a>
+<a href="#s06">6. Códigos de estado</a>
+<a href="#s07">7. APIs públicas</a>
+<a href="#s08">8. Pintar JSON en el HTML</a>
+<a href="#s09">9. CRUD</a>
+<a href="#s10">10. MockAPI</a>
+<a href="#s11">11. Relaciones 1:N</a>
+<a href="#s12">12. IA con bases primero</a>
+<a href="#practica">Práctica y reto</a>
+<a href="#errores">Errores frecuentes</a>
+<a href="#resumen">Resumen</a>
+<a href="#bibliografia">Bibliografía</a>
+</nav>
+
+<main>
+<section id="inicio">
+<h2>Inicio y objetivo</h2>
+<p>Esta guía acompaña el taller de la carpeta <code>APIS_WEBI</code> (presentación interactiva). Corresponde a la <strong>Unidad 4</strong> de Programación Web I: lenguajes del lado del cliente, JSON, Fetch API y consumo de servicios.</p>
+<p>Al terminar debe ser capaz de:</p>
+<ol>
+<li>Explicar qué es una API REST con la metáfora del restaurante.</li>
+<li>Leer un JSON y convertirlo a objeto JavaScript.</li>
+<li>Hacer un <code>GET</code> con <code>fetch</code>, <code>async/await</code> y <code>try...catch</code>.</li>
+<li>Distinguir GET, POST, PUT, PATCH y DELETE, y los códigos 200, 201, 204, 404 y 500.</li>
+<li>Mostrar datos de una API pública en tarjetas HTML.</li>
+<li>Crear un recurso propio en MockAPI y consultarlo desde el navegador.</li>
+</ol>
+<div class="warning"><strong>Regla de la clase:</strong> primero las bases, para entender lo que nos da la IA. La IA puede escribir un <code>fetch</code>, pero usted debe saber por qué hay dos <code>await</code>, qué hace <code>res.ok</code> y qué significa un 404.</div>
+<div class="tip"><strong>Cómo estudiar:</strong> lea cada apartado, copie el ejemplo, pruébelo en la consola o en un <code>index.html</code> + <code>app.js</code>, y recién después use IA para destrabar un error concreto.</div>
+</section>
+
+<section id="s01">
+<h2>1. Qué es una API REST</h2>
+<p><strong>API</strong> significa <em>Application Programming Interface</em> (Interfaz de Programación de Aplicaciones). Es un <strong>puente</strong> que permite a dos sistemas intercambiar datos de forma ordenada, aunque estén escritos en lenguajes distintos.</p>
+<p><strong>REST</strong> es un estilo de arquitectura para APIs web. En la práctica, el cliente (su página HTML + JavaScript) habla con un servidor mediante <strong>HTTP</strong>, usando una URL (el recurso) y un <strong>verbo</strong> (GET, POST, PUT, DELETE).</p>
+<h3>Metáfora del restaurante</h3>
+<p>Imagine un restaurante:</p>
+<ul>
+<li>Usted (el <strong>cliente</strong> / navegador) no entra a la cocina.</li>
+<li>El mesero (la <strong>API</strong>) toma el pedido con un formato claro.</li>
+<li>La cocina (el <strong>servidor</strong> y la base de datos) prepara el plato.</li>
+<li>El mesero le trae el resultado (casi siempre en <strong>JSON</strong>).</li>
+</ul>
+<p>Usted no necesita saber cómo está ordenada la cocina. Solo necesita el menú (la documentación de la API) y pedir bien.</p>
+<div class="api-illustration" role="img" aria-label="Funcionamiento de una API mediante la metáfora de un restaurante">
+  <div class="api-step"><strong>Cliente</strong><span>Realiza un pedido desde la página web.</span></div>
+  <div class="api-arrow" aria-hidden="true">➜</div>
+  <div class="api-step"><strong>API / Mesero</strong><span>Recibe la solicitud y la comunica al servidor.</span></div>
+  <div class="api-arrow" aria-hidden="true">➜</div>
+  <div class="api-step"><strong>Servidor / Cocina</strong><span>Procesa el pedido y prepara una respuesta.</span></div>
+</div>
+<p class="note">La respuesta vuelve por la API hasta el cliente, normalmente en formato JSON.</p>
+<h3>Tres razones de su uso</h3>
+<div class="grid">
+<div class="card"><strong>Desacoplamiento.</strong> El frontend (HTML/CSS/JS) y el backend pueden evolucionar por separado. Cambia la interfaz sin reescribir la base de datos.</div>
+<div class="card"><strong>Reutilización.</strong> La misma API alimenta una web, una app móvil o un otro sistema. Un solo “menú”, varios clientes.</div>
+</div>
+<p class="card" style="margin-top:16px"><strong>Seguridad e integridad.</strong> El cliente no toca la base de datos a palo. Pide a través de la API; el servidor valida, guarda y responde.</p>
+<div class="api-reasons" aria-label="Tres razones para utilizar APIs">
+  <div class="api-reason"><strong>Desacoplamiento</strong><p>El frontend y el backend pueden cambiar por separado.</p></div>
+  <div class="api-reason"><strong>Reutilización</strong><p>Una misma API puede servir a una web, una aplicación móvil y otros sistemas.</p></div>
+  <div class="api-reason"><strong>Seguridad e integridad</strong><p>El servidor valida las solicitudes y controla el acceso a los datos.</p></div>
+</div>
+<div class="note"><strong>Idea fundamental:</strong> su JavaScript en el navegador es el <strong>cliente</strong>. La API vive en un <strong>servidor</strong>. Entre ambos viaja HTTP y, casi siempre, JSON.</div>
+</section>
+
+<section id="s02">
+<h2>2. Ciclo request / response</h2>
+<p>Toda consulta a una API es un diálogo de dos mensajes:</p>
+<div class="diagram">Cliente (navegador)
+   │  REQUEST  (método + URL + headers + a veces body)
+   ▼
+Servidor (API)
+   │  RESPONSE (código HTTP + headers + body JSON)
+   ▼
+Cliente recibe, convierte JSON y pinta el DOM</div>
+<p>Pasos típicos (los vio en el simulador de red del taller):</p>
+<ol>
+<li>El navegador resuelve el dominio (DNS) y abre la conexión (TCP / TLS si es HTTPS).</li>
+<li>Sale el <strong>request</strong>: por ejemplo <code>GET /productos/1</code>.</li>
+<li>El servidor procesa (consulta base de datos, valida, arma la respuesta).</li>
+<li>Vuelve el <strong>response</strong>: <code>200 OK</code> y un JSON, o un error <code>404</code>.</li>
+<li>JavaScript lee el cuerpo y lo convierte en objeto.</li>
+</ol>
+<div class="result"><strong>Ejemplo de respuesta 200:</strong>
+<pre style="background:transparent;color:inherit;padding:0;margin:8px 0 0"><code>{
+  "id": 1,
+  "nombre": "Laptop Gamer",
+  "precio": 1499.99,
+  "enStock": true
+}</code></pre>
+</div>
+<div class="tip"><strong>Práctica:</strong> abra la presentación <code>APIS_WEBI/index.html</code>, diapositiva del ciclo request/response, y dispare GET, POST y error 404. Observe el JSON que vuelve.</div>
+</section>
+
+<section id="s03">
+<h2>3. JSON</h2>
+<p><strong>JSON</strong> (<em>JavaScript Object Notation</em>) es texto plano para transportar datos. Es el idioma habitual de las APIs REST.</p>
+<h3>Cuatro reglas</h3>
+<ol>
+<li>Claves y textos van con <strong>comillas dobles</strong> <code>"</code>. Las comillas simples rompen el JSON.</li>
+<li>Solo datos: texto, números, booleanos, arreglos, objetos y <code>null</code>. No hay funciones ni comentarios.</li>
+<li>El último elemento <strong>no lleva coma</strong>.</li>
+<li>No se permiten <code>//</code> ni <code>/* */</code> en un JSON puro.</li>
+</ol>
+<div class="code-wrap"><button class="copy">Copiar</button><pre><code>{
+  "id": 101,
+  "nombre": "Goku",
+  "rol": "Guerrero",
+  "poder": 9001,
+  "activo": true
+}</code></pre></div>
+<h3>Dos conversiones en JavaScript</h3>
+<table>
+<thead>
+<tr><th>Método</th><th>Qué hace</th><th>Cuándo</th></tr>
+</thead>
+<tbody>
+<tr><td><code>JSON.parse(texto)</code></td><td>String → objeto o arreglo JS</td><td>Cuando llega el cuerpo del servidor (o cuando <code>respuesta.json()</code> lo hace por usted)</td></tr>
+<tr><td><code>JSON.stringify(objeto)</code></td><td>Objeto JS → string</td><td>Cuando envía un POST o PUT en el <code>body</code></td></tr>
+</tbody>
+</table>
+<div class="code-wrap"><button class="copy">Copiar</button><pre><code>const usuario = { nombre: "Carlos", rol: "Admin" };
+const cuerpo = JSON.stringify(usuario);
+// '{"nombre":"Carlos","rol":"Admin"}'
+
+const recibido = '{"id":101,"nombre":"Goku"}';
+const objeto = JSON.parse(recibido);
+console.log(objeto.nombre); // Goku</code></pre></div>
+<div class="exercise"><strong>Ejercicio.</strong> ¿Cuál de estos JSON es inválido y por qué?<br>
+A) <code>{"curso": "Web I", "nota": 71}</code><br>
+B) <code>{'curso': 'Web I', 'nota': 71}</code><br>
+C) <code>{"curso": "Web I", "nota": 71,}</code><br>
+<span class="muted">Respuesta: B (comillas simples) y C (coma final).</span></div>
+</section>
+
+<section id="s04">
+<h2>4. Fetch, async y await</h2>
+<p><code>fetch()</code> es la forma nativa del navegador de pedir recursos por HTTP. No recarga la página. La petición es <strong>asíncrona</strong>: el resto de la página no se congela mientras espera la red.</p>
+<p><code>async</code> marca una función que puede usar <code>await</code>. <code>await</code> pausa esa función hasta que la promesa se resuelve.</p>
+<div class="warning"><strong>Error clásico de examen: el doble await.</strong> Hay dos esperas distintas:<br>
+1. <code>await fetch(url)</code> — llegan los encabezados HTTP (incluye el código 200 o 404).<br>
+2. <code>await respuesta.json()</code> — se lee el cuerpo y se convierte a objeto JS.</div>
+<div class="code-wrap"><button class="copy">Copiar</button><pre><code>async function cargarProductos() {
+  try {
+    const respuesta = await fetch("https://fakestoreapi.com/products");
+
+    if (!respuesta.ok) {
+      throw new Error("Error del servidor: " + respuesta.status);
+    }
+
+    const datos = await respuesta.json();
+    console.log("Datos recibidos:", datos);
+    renderizarEnPantalla(datos);
+  } catch (error) {
+    console.error("Ocurrió un problema:", error.message);
+  }
+}
+
+cargarProductos();</code></pre></div>
+<div class="note"><strong><code>respuesta.ok</code>:</strong> un 404 o un 500 <strong>no entran solos al <code>catch</code></strong>, porque el servidor sí respondió. El <code>catch</code> cubre fallos de red (sin Wi-Fi, CORS, URL mal escrita). Por eso se valida: <code>if (!respuesta.ok) throw ...</code>.</div>
+<div class="tip"><strong>Práctica.</strong> En la consola del navegador (F12) ejecute un <code>fetch</code> a <code>https://jsonplaceholder.typicode.com/posts/1</code> y mire el objeto. Luego provoque un 404 cambiando el id a un número enorme y observe <code>respuesta.status</code> y <code>respuesta.ok</code>.</div>
+</section>
+
+<section id="s05">
+<h2>5. Métodos HTTP (verbos REST)</h2>
+<p>El <strong>verbo</strong> dice qué quiere hacer sobre el recurso (la URL).</p>
+<table>
+<thead>
+<tr><th>Verbo</th><th>Intención</th><th>¿Lleva body?</th><th>Respuesta habitual</th></tr>
+</thead>
+<tbody>
+<tr><td><code>GET</code></td><td>Consultar. No modifica datos.</td><td>No</td><td>200 + JSON</td></tr>
+<tr><td><code>POST</code></td><td>Crear un registro nuevo.</td><td>Sí (JSON)</td><td>201 Created</td></tr>
+<tr><td><code>PUT</code></td><td>Reemplazar el recurso completo.</td><td>Sí</td><td>200</td></tr>
+<tr><td><code>PATCH</code></td><td>Cambiar solo algunos campos.</td><td>Sí</td><td>200</td></tr>
+<tr><td><code>DELETE</code></td><td>Eliminar por id.</td><td>Casi nunca</td><td>200 o 204</td></tr>
+</tbody>
+</table>
+<h3>GET de colección vs GET de un ítem</h3>
+<ul>
+<li><code>GET /api/v1/usuarios</code> → arreglo <code>[ {...}, {...} ]</code> (todos).</li>
+<li><code>GET /api/v1/usuarios/15</code> → un objeto <code>{ "id": 15, ... }</code>.</li>
+</ul>
+<h3>Idempotencia</h3>
+<p>Una operación es <strong>idempotente</strong> si hacerla 1 vez o 100 veces deja el mismo resultado en el servidor.</p>
+<ul>
+<li><strong>GET</strong> es idempotente: mirar el perfil 50 veces no lo cambia.</li>
+<li><strong>PUT</strong> es idempotente: poner el precio en 100 Bs, veinte veces, sigue en 100.</li>
+<li><strong>POST no</strong> es idempotente: “crear pedido” cinco veces crea cinco pedidos.</li>
+</ul>
+<div class="code-wrap"><button class="copy">Copiar</button><pre><code>// POST: crear
+await fetch("https://mi-api.com/api/v1/productos", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    nombre: "Mouse inalámbrico",
+    precio: 25,
+    categoria: "Accesorios"
+  })
+});</code></pre></div>
+</section>
+
+<section id="s06">
+<h2>6. Códigos de estado HTTP</h2>
+<p>El número de tres cifras es el “semáforo” de la respuesta.</p>
+<table>
+<thead>
+<tr><th>Familia</th><th>Códigos que debe reconocer</th><th>Significado para el frontend</th></tr>
+</thead>
+<tbody>
+<tr><td>2xx éxito</td><td>200 OK, 201 Created, 204 No Content</td><td>Pintar datos, avisar “guardado”, quitar la fila</td></tr>
+<tr><td>3xx redirección</td><td>301</td><td>El navegador suele seguir solo la nueva URL</td></tr>
+<tr><td>4xx error del cliente</td><td>400, 401, 403, 404, 429</td><td>Formulario mal, sin login, sin permiso, no existe, demasiadas peticiones</td></tr>
+<tr><td>5xx error del servidor</td><td>500</td><td>Falló el backend. Mensaje: “intente más tarde”</td></tr>
+</tbody>
+</table>
+<div class="grid">
+<div class="card"><strong>401 Unauthorized.</strong> El servidor no sabe quién es usted. Típico: ir al perfil sin iniciar sesión.</div>
+<div class="card"><strong>403 Forbidden.</strong> Sí sabe quién es, pero no tiene permiso. Ejemplo: un estudiante no entra al panel de notas del docente.</div>
+</div>
+<div class="exercise"><strong>Ejercicio.</strong> Relacione:<br>
+1) Publicó un tweet y se guardó. 2) Pidió el usuario 999999 y no hay. 3) El backend explotó con un <code>null</code>.<br>
+Códigos: 201 · 404 · 500.</div>
+</section>
+
+<section id="s07">
+<h2>7. APIs públicas para practicar</h2>
+<p>Sirven para aprender <code>fetch</code> sin armar un servidor. Muchas no piden clave. Siempre lea si hay límite de peticiones y si permiten uso académico.</p>
+<table>
+<thead>
+<tr><th>API</th><th>Para qué</th><th>Endpoint de ejemplo</th></tr>
+</thead>
+<tbody>
+<tr><td>JSONPlaceholder</td><td>Posts, usuarios, CRUD de prueba</td><td>https://jsonplaceholder.typicode.com/posts?_limit=4</td></tr>
+<tr><td>FakeStore</td><td>Productos con precio e imagen</td><td>https://fakestoreapi.com/products?limit=4</td></tr>
+<tr><td>Rick and Morty</td><td>Personajes con foto y estado</td><td>https://rickandmortyapi.com/api/character/?page=1</td></tr>
+<tr><td>PokéAPI</td><td>Pokémon por nombre</td><td>https://pokeapi.co/api/v2/pokemon/pikachu</td></tr>
+<tr><td>Dragon Ball API</td><td>Personajes (práctica del taller)</td><td>https://dragonball-api.com/api/characters?limit=12</td></tr>
+</tbody>
+</table>
+<div class="tip">Antes de programar, abra la URL en el navegador. Si ve JSON, el endpoint responde. Si ve una página HTML de error, revise la ruta.</div>
+</section>
+
+<section id="s08">
+<h2>8. Pintar JSON en el HTML</h2>
+<p>El flujo de una mini app de consumo:</p>
+<ol>
+<li>HTML con un contenedor vacío: <code>&lt;div id="lista"&gt;&lt;/div&gt;</code>.</li>
+<li><code>fetch</code> + <code>res.json()</code> para obtener un arreglo.</li>
+<li>Recorrer con <code>map</code> o un <code>for</code> y armar HTML.</li>
+<li>Asignar a <code>innerHTML</code> o crear nodos con <code>createElement</code> (más seguro ante datos extraños).</li>
+</ol>
+<div class="code-wrap"><button class="copy">Copiar</button><pre><code>async function pintarPersonajes() {
+  const caja = document.getElementById("lista");
+  caja.textContent = "Cargando...";
+  try {
+    const res = await fetch("https://dragonball-api.com/api/characters?limit=8");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const items = data.items || data;
+    caja.innerHTML = items.map(function (p) {
+      return "&lt;article&gt;&lt;h3&gt;" + p.name + "&lt;/h3&gt;&lt;p&gt;" + (p.race || "") + "&lt;/p&gt;&lt;/article&gt;";
+    }).join("");
+  } catch (e) {
+    caja.textContent = "No se pudo cargar: " + e.message;
+  }
+}
+pintarPersonajes();</code></pre></div>
+<div class="note">En clase se usó Dragon Ball API como despegue. El mismo esquema sirve para productos, posts o estudiantes: <strong>URL → fetch → json → DOM</strong>.</div>
+</section>
+
+<section id="s09">
+<h2>9. CRUD en REST</h2>
+<p><strong>CRUD</strong> son las cuatro operaciones de persistencia: Create, Read, Update, Delete. En REST se mapean a POST, GET, PUT/PATCH y DELETE.</p>
+<table>
+<thead>
+<tr><th>CRUD</th><th>HTTP</th><th>Ejemplo de ruta</th></tr>
+</thead>
+<tbody>
+<tr><td>Read</td><td>GET</td><td><code>/productos</code> o <code>/productos/1</code></td></tr>
+<tr><td>Create</td><td>POST</td><td><code>/productos</code> + body JSON</td></tr>
+<tr><td>Update</td><td>PUT o PATCH</td><td><code>/productos/1</code> + body</td></tr>
+<tr><td>Delete</td><td>DELETE</td><td><code>/productos/1</code></td></tr>
+</tbody>
+</table>
+<p>Cabecera habitual al enviar JSON:</p>
+<div class="code-wrap"><button class="copy">Copiar</button><pre><code>headers: { "Content-Type": "application/json" }
+body: JSON.stringify({ nombre: "Teclado", precio: 80 })</code></pre></div>
+<p>JSONPlaceholder y MockAPI permiten practicar POST/PUT/DELETE. En JSONPlaceholder los cambios no siempre persisten de verdad (es un fake); MockAPI sí guarda en “su” nube de prueba.</p>
+</section>
+
+<section id="s10">
+<h2>10. MockAPI: un backend de práctica</h2>
+<p><a href="https://mockapi.io" target="_blank" rel="noopener">mockapi.io</a> ofrece un servidor de mentira (pero real en internet) para sus recursos. En pocos minutos puede tener, por ejemplo, <code>/estudiantes</code> con datos de prueba (Faker).</p>
+<ol>
+<li>Cree cuenta en MockAPI.</li>
+<li>Cree un proyecto y un recurso (por ejemplo <code>productos</code> o <code>estudiantes</code>).</li>
+<li>Genere registros con Faker.</li>
+<li>Copie la URL del recurso (debe terminar en el nombre del recurso).</li>
+<li>Haga <code>fetch</code> desde su HTML, igual que con una API pública.</li>
+</ol>
+<div class="warning">La URL no debe tener espacios. Si el tester del taller no responde, revise que termine en <code>/productos</code> o <code>/usuarios</code>, no solo en la raíz del proyecto.</div>
+</section>
+
+<section id="s11">
+<h2>11. Relaciones 1:N</h2>
+<p>En REST, un usuario puede tener muchos posts. Eso se modela con una <strong>clave foránea</strong> (<code>userId</code>) o con una <strong>ruta anidada</strong>.</p>
+<div class="code-wrap"><button class="copy">Copiar</button><pre><code>// El post “pertenece” al usuario 1
+{
+  "id": 10,
+  "title": "Mi primer post",
+  "userId": "1"
+}
+
+// Consultar los posts de ese usuario
+GET /posts?userId=1
+// o, en algunas APIs:
+GET /users/1/posts</code></pre></div>
+<p>En pantalla: lista de usuarios (maestro). Al hacer clic, un segundo <code>fetch</code> trae el detalle (sus publicaciones).</p>
+</section>
+
+<section id="s12">
+<h2>12. IA: copiloto, no reemplazo</h2>
+<p>En el taller se usó IA para acelerar plantillas (por ejemplo una galería con Dragon Ball API). Eso está permitido como <strong>copiloto</strong>, con la misma regla de siempre:</p>
+<div class="warning"><strong>Primero las bases, para entender lo que nos da la IA.</strong> Si no puede explicar <code>fetch</code>, el doble <code>await</code>, <code>res.ok</code> y <code>JSON.stringify</code>, pegar un archivo generado no demuestra que consumió la API: demuestra que copió.</div>
+<div class="grid">
+<div class="card"><strong>Sí puede preguntar.</strong> “¿Por qué este fetch cae en catch con CORS?” · “¿Cómo convierto el body a JSON en un POST?” · “Este 404, ¿es res.ok falso?”</div>
+<div class="card"><strong>No pida.</strong> “Hazme toda la práctica de APIs.” · “Dame index.html y app.js listos para entregar.” · Código que no puede explicar en voz alta.</div>
+</div>
+<p>Prompt razonable (después de haber escrito usted el <code>fetch</code> mínimo):</p>
+<div class="code-wrap"><button class="copy">Copiar</button><pre><code>Actúa como tutor de Programación Web I. Tengo este fetch a
+https://dragonball-api.com/api/characters?limit=12
+y quiero mostrar name e image en tarjetas.
+No reescribas todo el proyecto. Señala errores y explica
+await fetch, await res.json() y res.ok. Código en JavaScript del navegador.</code></pre></div>
+</section>
+
+<section id="practica">
+<h2>Práctica sugerida (para entregar o para el laboratorio)</h2>
+<div class="exercise">
+<strong>Mínimo (lectura).</strong>
+<ol>
+<li>Página con un botón “Cargar” y un <code>div#resultado</code>.</li>
+<li><code>GET</code> a JSONPlaceholder o Dragon Ball API.</li>
+<li>Mostrar al menos 4 ítems (título o nombre + un dato extra).</li>
+<li>Mensaje de carga y mensaje de error si falla la red o <code>!res.ok</code>.</li>
+</ol>
+</div>
+<div class="exercise">
+<strong>Si termina pronto (CRUD corto).</strong>
+<ol>
+<li>Cuenta en MockAPI con un recurso <code>estudiantes</code> (nombre, nota).</li>
+<li>GET de la lista y POST de un estudiante desde un formulario.</li>
+<li>Opcional: DELETE por id.</li>
+</ol>
+</div>
+<div class="exercise">
+<strong>Reto de clase (checklist del taller).</strong>
+<ol>
+<li>Elegir una API pública y leer su JSON en el navegador.</li>
+<li>Pintar tarjetas en el DOM.</li>
+<li>Manejar error 404 o red.</li>
+<li>Crear o probar un endpoint propio en MockAPI.</li>
+<li>Explicar en 1 minuto el flujo request → JSON → pantalla, sin leer el código de memoria.</li>
+</ol>
+</div>
+</section>
+
+<section id="errores">
+<h2>Errores frecuentes</h2>
+<table>
+<thead>
+<tr><th>Síntoma</th><th>Causa habitual</th><th>Qué revisar</th></tr>
+</thead>
+<tbody>
+<tr><td>No pasa nada / catch de red</td><td>URL mal, sin HTTPS, CORS, sin internet</td><td>Pegue la URL en una pestaña nueva</td></tr>
+<tr><td>Datos <code>undefined</code></td><td>La API envuelve el arreglo (<code>data.items</code>, <code>data.results</code>)</td><td><code>console.log</code> de la respuesta cruda</td></tr>
+<tr><td>Catch no se dispara en un 404</td><td>Fetch considera “éxito de red” aunque el status sea 4xx</td><td><code>if (!res.ok)</code></td></tr>
+<tr><td>JSON.parse truena</td><td>Comillas simples o coma final</td><td>Reglas de JSON de esta guía</td></tr>
+<tr><td>POST no crea</td><td>Falta <code>Content-Type</code> o <code>JSON.stringify</code></td><td>Headers y body</td></tr>
+<tr><td>Pantalla en blanco</td><td>Script en el <code>head</code> o <code>id</code> distinto</td><td>Script al final del <code>body</code></td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="resumen">
+<h2>Resumen</h2>
+<ul>
+<li>Una API REST es el mesero entre su página y el servidor.</li>
+<li>El diálogo es request / response por HTTP; el cuerpo suele ser JSON.</li>
+<li><code>JSON.parse</code> entra; <code>JSON.stringify</code> sale.</li>
+<li><code>fetch</code> pide; hay que esperar dos veces (respuesta y cuerpo) y mirar <code>ok</code>.</li>
+<li>GET lee, POST crea, PUT/PATCH actualizan, DELETE borra.</li>
+<li>2xx bien, 4xx su petición, 5xx el servidor.</li>
+<li>MockAPI sirve para tener “su” backend de práctica.</li>
+<li>La IA acelera cuando usted ya entiende el flujo. Primero las bases.</li>
+</ul>
+</section>
+
+<section id="bibliografia">
+<h2>Bibliografía y recursos</h2>
+<ol>
+<li><strong>MDN Web Docs.</strong> <em>Uso de Fetch</em>. <a href="https://developer.mozilla.org/es/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener">developer.mozilla.org</a></li>
+<li><strong>MDN Web Docs.</strong> <em>JSON</em>. <a href="https://developer.mozilla.org/es/docs/Learn/JavaScript/Objects/JSON" target="_blank" rel="noopener">developer.mozilla.org</a></li>
+<li><strong>MDN Web Docs.</strong> <em>Códigos de estado HTTP</em>. <a href="https://developer.mozilla.org/es/docs/Web/HTTP/Status" target="_blank" rel="noopener">developer.mozilla.org</a></li>
+<li><strong>JSONPlaceholder.</strong> API falsa para tutoriales. <a href="https://jsonplaceholder.typicode.com/" target="_blank" rel="noopener">jsonplaceholder.typicode.com</a></li>
+<li><strong>MockAPI.</strong> Backend de prueba. <a href="https://mockapi.io/" target="_blank" rel="noopener">mockapi.io</a></li>
+<li><strong>Dragon Ball API.</strong> <a href="https://web.dragonball-api.com/" target="_blank" rel="noopener">web.dragonball-api.com</a></li>
+</ol>
+<div class="note"><strong>Nota académica:</strong> esta guía resume el taller <code>APIS_WEBI</code> para estudio. Los laboratorios en vivo (simulador de red, validador JSON, tester de MockAPI) están en <code>APIS_WEBI/index.html</code>. Para el comportamiento exacto de Fetch y HTTP, consulte MDN.</div>
+</section>
+</main>
+</div>
+
+<footer>
+<div class="wrap">
+<strong>Unidad 4 — Consumo de APIs REST</strong>
+<p>Material de estudio para estudiantes. Programación Web I · Gestión 2-2026 · Universidad Privada del Valle · Ing. Edwin Aguilar Verduguez.</p>
+</div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const code=button.parentElement.querySelector('code').innerText;
+    navigator.clipboard.writeText(code).then(()=>{
+      const old=button.innerText;
+      button.innerText='¡Copiado!';
+      setTimeout(()=>button.innerText=old,1200);
+    });
+  });
+});
+</script>
+</body>
+</html>

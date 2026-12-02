@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portafolio | Juan Pablo Guevara Pinto</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <!-- NAVEGACIÓN -->
+    <header>
+        <nav class="navbar">
+
+            <a href="#inicio" class="logo" data-section="inicio">
+                <img src="img/firma.png" alt="Firma Juan Pablo" class="firma-logo">
+            </a>
+
+            <ul class="nav-links">
+                <li>
+                    <a href="#inicio" data-section="inicio" class="active">Inicio</a>
+                </li>
+
+                <li>
+                    <a href="#sobre-mi" data-section="sobre-mi">Sobre mí</a>
+                </li>
+
+                <li>
+                    <a href="#unidades" data-section="unidades">Actividades</a>
+                </li>
+
+                <li>
+                    <a href="#certificados" data-section="certificados">Certificados</a>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- INICIO -->
+    <section id="inicio" class="page-section hero active">
+
+        <div class="hero-content">
+
+            <span class="hero-etiqueta">PORTAFOLIO ACADÉMICO</span>
+
+            <h1>
+                Hola, soy
+                <span>Juan Pablo Guevara Pinto</span>
+            </h1>
+
+            <h2>Estudiante de Ingeniería de Sistemas</h2>
+
+            <p>
+                Bienvenido a mi portafolio digital. Aquí encontrarás
+                mis actividades, proyectos y conocimientos adquiridos
+                durante la materia de Programación Web I.
+            </p>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="img/perfil.png" alt="Foto de Juan Pablo Guevara Pinto">
+        </div>
+
+    </section>
+
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi" class="page-section sobre-mi">
+
+        <span class="seccion-etiqueta">PERFIL PERSONAL</span>
+
+        <h2 class="titulo">Sobre mí</h2>
+
+        <div class="sobre-mi-contenido">
+
+            <p>
+                Soy estudiante de Ingeniería de Sistemas en UNIVALLE.
+                Me interesa el desarrollo web y la tecnología.
+            </p>
+
+            <p>
+                Durante mi formación he adquirido conocimientos
+                en HTML, CSS, Bootstrap, JavaScript y herramientas
+                de control de versiones como Git y GitHub.
+            </p>
+
+            <p>
+                Este portafolio reúne las actividades y evidencias
+                desarrolladas durante la materia de Programación Web I.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ACTIVIDADES -->
+    <section id="unidades" class="page-section unidades">
+
+        <span class="seccion-etiqueta">FORMACIÓN ACADÉMICA</span>
+
+        <h2 class="titulo">Mis actividades</h2>
+
+        <p class="section-description">
+            Selecciona una unidad para consultar mis trabajos y evidencias.
+        </p>
+
+        <div class="grid-unidades">
+
+            <a href="actividades/unidad1/index.html" class="card">
+
+                <span class="actividad-numero">01</span>
+
+                <h3>Unidad 1</h3>
+
+                <p>Introducción a Internet, la Web, hosting y servidores.</p>
+
+                <span class="enlace-tarjeta">Explorar unidad </span>
+
+            </a>
+
+
+            <a href="actividades/unidad2/index.html" class="card">
+
+                <span class="actividad-numero">02</span>
+
+                <h3>Unidad 2</h3>
+
+                <p>Desarrollo de páginas web utilizando HTML y CSS.</p>
+
+                <span class="enlace-tarjeta">Explorar unidad </span>
+
+            </a>
+
+
+            <a href="actividades/unidad3/index.html" class="card">
+
+                <span class="actividad-numero">03</span>
+
+                <h3>Unidad 3</h3>
+
+                <p>Bootstrap, componentes, cuadrículas y plantillas.</p>
+
+                <span class="enlace-tarjeta">Explorar unidad </span>
+
+            </a>
+
+
+            <a href="actividades/unidad4/index.html" class="card">
+
+                <span class="actividad-numero">04</span>
+
+                <h3>Unidad 4</h3>
+
+                <p>JavaScript, consumo de APIs y servicios web.</p>
+
+                <span class="enlace-tarjeta">Explorar unidad </span>
+
+            </a>
+
+
+            <a href="actividades/unidad5/index.html" class="card">
+
+                <span class="actividad-numero">05</span>
+
+                <h3>Unidad 5</h3>
+
+                <p>Git, GitHub y sistemas de control de versiones.</p>
+
+                <span class="enlace-tarjeta">Explorar unidad </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CERTIFICADOS -->
+    <section id="certificados" class="page-section certificados">
+
+        <span class="seccion-etiqueta">LOGROS ACADÉMICOS</span>
+
+        <h2 class="titulo">Certificados</h2>
+
+        <div class="certificate-card">
+
+            <span class="certificado-icono">01</span>
+
+            <h3>JavaScript Essentials 1</h3>
+
+            <p>Cisco Networking Academy</p>
+
+            <p>Fecha de finalización: 24 de noviembre de 2026</p>
+
+            <a href="actividades/unidad5/documentos/certificado.pdf"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-certificado">
+
+                Ver certificado →
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <p>
+            © <span id="current-year"></span>
+            Juan Pablo Guevara Pinto.
+            Todos los derechos reservados.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

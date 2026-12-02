@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Profesional</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<!-- MENU -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="index.html">Juan Pablo</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li><a class="nav-link" href="index.html">Inicio</a></li>
+                <li><a class="nav-link active" href="perfil.html">Perfil</a></li>
+                <li><a class="nav-link" href="experiencia.html">Experiencia</a></li>
+                <li><a class="nav-link" href="formacion.html">Formación</a></li>
+                <li><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+                <li><a class="nav-link" href="referencias.html">Referencias</a></li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- ENCABEZADO -->
+<header class="banner">
+    <div class="container py-5">
+        <h1>Perfil profesional</h1>
+        <p>Conocimientos, habilidades y objetivos profesionales.</p>
+    </div>
+</header>
+
+
+<!-- INFORMACION PROFESIONAL -->
+<section class="container py-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-md-8">
+
+            <h2>Sobre mí</h2>
+
+            <p>
+                Soy estudiante de Ingeniería de Sistemas en la
+                Universidad del Valle (Univalle), interesado en
+                el desarrollo de software, la programación y
+                las tecnologías informáticas.
+            </p>
+
+            <p>
+                Durante mi formación académica he adquirido
+                conocimientos en programación, desarrollo web,
+                bases de datos, redes informáticas y electrónica.
+                Me interesa desarrollar soluciones tecnológicas
+                mediante proyectos prácticos y automatización.
+            </p>
+
+            <h4>Objetivo profesional</h4>
+
+            <p>
+                Fortalecer mis conocimientos en Ingeniería de Sistemas,
+                participar en proyectos tecnológicos y desarrollar
+                soluciones informáticas que permitan resolver
+                problemas mediante la tecnología.
+            </p>
+
+        </div>
+
+        <div class="col-md-4 text-center">
+
+            <img src="img/Foto_perfil.jpeg"
+                 class="img-fluid rounded-circle foto"
+                 alt="Juan Pablo Guevara">
+
+        </div>
+
+    </div>
+
+
+    <!-- HABILIDADES -->
+    <h2 class="mt-5 mb-4">Habilidades técnicas</h2>
+
+    <div class="row g-4">
+
+        <!-- PROGRAMACION -->
+        <div class="col-md-4">
+            <div class="card shadow p-3 h-100">
+
+                <h5>Programación</h5>
+
+                <ul>
+                    <li>C++</li>
+                    <li>JavaScript</li>
+                    <li>Python</li>
+                </ul>
+
+            </div>
+        </div>
+
+
+        <!-- ELECTRONICA -->
+        <div class="col-md-4">
+            <div class="card shadow p-3 h-100">
+
+                <h5>Electrónica y automatización</h5>
+
+                <ul>
+                    <li>Arduino Uno</li>
+                    <li>Sensores de flama</li>
+                    <li>Servomotores</li>
+                    <li>Control de LEDs</li>
+                </ul>
+
+            </div>
+        </div>
+
+
+        <!-- DESARROLLO WEB -->
+        <div class="col-md-4">
+            <div class="card shadow p-3 h-100">
+
+                <h5>Desarrollo web</h5>
+
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>Bootstrap</li>
+                </ul>
+
+            </div>
+        </div>
+
+
+        <!-- BASES DE DATOS -->
+        <div class="col-md-4">
+            <div class="card shadow p-3 h-100">
+
+                <h5>Bases de datos</h5>
+
+                <ul>
+                    <li>SQL</li>
+                    <li>Oracle</li>
+                    <li>Diseño de tablas</li>
+                </ul>
+
+            </div>
+        </div>
+
+
+        <!-- REDES -->
+        <div class="col-md-4">
+            <div class="card shadow p-3 h-100">
+
+                <h5>Redes informáticas</h5>
+
+                <ul>
+                    <li>IPv4 e IPv6</li>
+                    <li>Direccionamiento IP</li>
+                    <li>Packet Tracer</li>
+                </ul>
+
+            </div>
+        </div>
+
+
+        <!-- SISTEMAS OPERATIVOS -->
+        <div class="col-md-4">
+            <div class="card shadow p-3 h-100">
+
+                <h5>Sistemas operativos</h5>
+
+                <ul>
+                    <li>Windows</li>
+                    <li>Linux</li>
+                    <li>Ubuntu</li>
+                </ul>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- INTERACCION DOM -->
+    <div class="mt-5">
+
+        <h3>Mis habilidades</h3>
+
+        <p>
+            Selecciona el botón para cambiar el estilo
+            de las tarjetas mediante JavaScript.
+        </p>
+
+        <button class="btn btn-primary" id="btnResaltar">
+            Resaltar habilidades
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center p-3">
+
+    © 2026 Pablo Guevara
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

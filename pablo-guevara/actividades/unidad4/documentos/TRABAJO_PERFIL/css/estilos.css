@@ -1,0 +1,169 @@
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #263648;
+}
+
+.navbar {
+    background-color: #101d30 !important;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: #36c5df !important;
+}
+
+.nav-link {
+    color: white !important;
+    margin-left: 8px;
+}
+
+.nav-link:hover {
+    color: #36c5df !important;
+}
+
+.hero {
+    background: linear-gradient(135deg, #101d30, #24496a);
+    color: white;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+}
+
+.foto {
+    width: 260px;
+    height: 260px;
+    object-fit: cover;
+    border: 5px solid #36c5df;
+}
+
+.banner {
+    background-color: #dcecf5;
+    padding: 45px 0;
+}
+
+.banner h1 {
+    color: #10243a;
+    font-weight: bold;
+}
+
+.card {
+    border: none;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.dato {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #0001;
+}
+
+section h1,
+section h2 {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+footer {
+    margin-top: 40px;
+}
+
+.resaltado {
+    background-color: #d4f4fa !important;
+    border: 2px solid #36c5df;
+}
+
+.dom-activo {
+    background-color: #d4f4fa;
+}
+/* IMAGENES DE PROYECTOS */
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* TARJETAS */
+.card {
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* CONTENIDO */
+.card-body {
+    padding: 20px;
+}
+/* TIPOGRAFÍA GENERAL */
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: #263648;
+}
+
+/* TITULO PRINCIPAL */
+.hero h1 {
+    font-size: 38px;
+    font-weight: bold;
+}
+
+/* SUBTITULO */
+.hero h4 {
+    font-size: 22px;
+    font-weight: normal;
+}
+
+/* DESCRIPCIONES */
+.hero p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* BOTONES */
+button,
+.btn {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+/* TITULOS DE SECCIONES */
+section h2 {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* DATOS PERSONALES */
+.list-group-item {
+    font-size: 16px;
+}
+
+/* CONTACTO */
+.dato {
+    font-family: Arial, sans-serif;
+}
+
+.dato h4 {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.dato h5 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.dato a {
+    font-size: 16px;
+}
