@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis proyectos</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">Juan Pablo</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li><a class="nav-link" href="index.html">Inicio</a></li>
+                <li><a class="nav-link" href="perfil.html">Perfil</a></li>
+                <li><a class="nav-link" href="experiencia.html">Experiencia</a></li>
+                <li><a class="nav-link" href="formacion.html">Formación</a></li>
+                <li><a class="nav-link active" href="proyectos.html">Proyectos</a></li>
+                <li><a class="nav-link" href="referencias.html">Referencias</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="container py-5">
+
+    <h1>Proyectos desarrollados</h1>
+
+    <p>Proyectos tecnológicos realizados durante mi formación académica.</p>
+
+    <div class="row g-4">
+
+        <!-- ROBOT BOMBERO -->
+        <div class="col-md-6">
+
+            <div class="card shadow h-100">
+
+                <img src="img/Robot_Bombreo.jpeg"
+                     class="card-img-top"
+                     alt="Robot Bombero">
+
+                <div class="card-body">
+
+                    <h4>Robot Bombero</h4>
+
+                    <p>
+                        Proyecto desarrollado con Arduino Uno,
+                        sensor de flama, servomotores y una bomba
+                        de agua. Su función es detectar fuego y
+                        activar un mecanismo para apagarlo.
+                    </p>
+
+                    <span class="badge bg-primary">Arduino Uno</span>
+                    <span class="badge bg-secondary">C++</span>
+                    <span class="badge bg-success">Sensor de flama</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SEMAFORO INTELIGENTE -->
+        <div class="col-md-6">
+
+            <div class="card shadow h-100">
+
+                <img src="img/Semaforo.png"
+                     class="card-img-top"
+                     alt="Semáforo inteligente">
+
+                <div class="card-body">
+
+                    <h4>Semáforo inteligente</h4>
+
+                    <p>
+                        Sistema electrónico desarrollado con Arduino,
+                        LEDs y resistencias. Permite controlar las
+                        luces de tránsito mediante una secuencia
+                        programada.
+                    </p>
+
+                    <span class="badge bg-success">Arduino</span>
+                    <span class="badge bg-secondary">Electrónica</span>
+                    <span class="badge bg-primary">Programación</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="bg-dark text-white text-center p-3">
+    © 2026 Pablo Guevara
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

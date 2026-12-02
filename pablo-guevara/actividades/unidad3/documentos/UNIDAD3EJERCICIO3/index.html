@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VELOCITY - Autos Deportivos</title>
+
+    <!-- Bootstrap CSS local -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f4f4f4;
+        }
+
+        .navbar {
+            background-color: #111;
+        }
+
+        .navbar-brand {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .hero {
+            background-color: #111;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: #dc3545;
+            font-size: 45px;
+            font-weight: bold;
+        }
+
+        .carousel img {
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .card img {
+            height: 220px;
+            object-fit: cover;
+        }
+
+        footer {
+            background-color: #111;
+            color: white;
+            padding: 25px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+
+                <a class="navbar-brand" href="#inicio">VELOCITY</a>
+
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#inicio">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#galeria">Galería</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#modelos">Modelos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contacto">Contacto</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#nosotros">Nosotros</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- INICIO -->
+        <section class="hero" id="inicio">
+            <div class="container">
+                <h1>VELOCITY</h1>
+                <h2>Nacidos para dominar la carretera</h2>
+                <p>Potencia, diseño y adrenalina en cada kilómetro.</p>
+                <a href="#modelos" class="btn btn-danger">
+                    Descubrir modelos
+                </a>
+            </div>
+        </section>
+
+    <!-- CARRUSEL DE 4 IMÁGENES -->
+<section class="container-fluid my-5 px-3 px-md-4" id="galeria">
+
+    <h2 class="text-center mb-4">Galería de Superdeportivos</h2>
+
+    <div id="carrusel" class="carousel slide mx-auto"
+         data-bs-ride="carousel">
+
+        <!-- INDICADORES -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carrusel"
+                data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="Imagen 1"></button>
+
+            <button type="button" data-bs-target="#carrusel"
+                data-bs-slide-to="1" aria-label="Imagen 2"></button>
+
+            <button type="button" data-bs-target="#carrusel"
+                data-bs-slide-to="2" aria-label="Imagen 3"></button>
+
+            <button type="button" data-bs-target="#carrusel"
+                data-bs-slide-to="3" aria-label="Imagen 4"></button>
+        </div>
+
+        <!-- IMÁGENES -->
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="auto1.png" class="d-block w-100"
+                     alt="Superdeportivo 1">
+
+                <div class="carousel-caption">
+                    <h5>Elegancia y velocidad</h5>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="auto2.png" class="d-block w-100"
+                     alt="Superdeportivo 2">
+
+                <div class="carousel-caption">
+                    <h5>Potencia extrema</h5>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="auto3.png" class="d-block w-100"
+                     alt="Superdeportivo 3">
+
+                <div class="carousel-caption">
+                    <h5>Ingeniería de precisión</h5>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <img src="auto4.png" class="d-block w-100"
+                     alt="Superdeportivo 4">
+
+                <div class="carousel-caption">
+                    <h5>Diseñados para ganar</h5>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BOTÓN ANTERIOR -->
+        <button class="carousel-control-prev" type="button"
+                data-bs-target="#carrusel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"
+                  aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+
+        <!-- BOTÓN SIGUIENTE -->
+        <button class="carousel-control-next" type="button"
+                data-bs-target="#carrusel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"
+                  aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+        </button>
+
+    </div>
+
+</section>
+        <!-- TRES TARJETAS -->
+<section class="container my-5" id="modelos">
+    <h2 class="text-center mb-4">Modelos destacados</h2>
+
+    <div class="row g-4">
+
+        <!-- TARJETA FERRARI -->
+        <div class="col-12 col-md-4">
+            <article class="card h-100 shadow">
+                <img src="adestacado1.png" class="card-img-top" alt="Ferrari">
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Ferrari</h5>
+
+                    <p class="card-text">
+                        Un deportivo que combina elegancia,
+                        velocidad y tecnología.
+                    </p>
+
+                    <a href="#contacto" class="btn btn-danger mt-auto">
+                        Conocer más
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <!-- TARJETA LAMBORGHINI -->
+        <div class="col-12 col-md-4">
+            <article class="card h-100 shadow">
+                <img src="adestacado2.png" class="card-img-top" alt="Lamborghini">
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Lamborghini</h5>
+
+                    <p class="card-text">
+                        Diseño agresivo y potencia para
+                        los amantes de la adrenalina.
+                    </p>
+
+                    <a href="#contacto" class="btn btn-danger mt-auto">
+                        Conocer más
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <!-- TARJETA PORSCHE -->
+        <div class="col-12 col-md-4">
+            <article class="card h-100 shadow">
+                <img src="adestacado3.png" class="card-img-top" alt="Porsche">
+
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Porsche</h5>
+
+                    <p class="card-text">
+                        Rendimiento, comodidad y precisión
+                        en cada recorrido.
+                    </p>
+
+                    <a href="#contacto" class="btn btn-danger mt-auto">
+                        Conocer más
+                    </a>
+                </div>
+            </article>
+        </div>
+
+    </div>
+</section>
+
+<!-- ESTILOS DE LAS TARJETAS -->
+<style>
+    #modelos .card {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    #modelos .card-img-top {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    #modelos .card-body {
+        padding: 15px;
+    }
+
+    #modelos .btn {
+        width: 100%;
+    }
+</style>
+
+        <!-- FORMULARIO -->
+        <section class="container my-5" id="contacto">
+            <h2 class="text-center mb-4">Contáctanos</h2>
+
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6">
+
+                    <form id="formulario" class="card p-4 shadow">
+
+                        <label for="nombre" class="form-label">
+                            Nombre completo
+                        </label>
+                        <input type="text" id="nombre"
+                            class="form-control mb-3" required>
+
+                        <label for="correo" class="form-label">
+                            Correo electrónico
+                        </label>
+                        <input type="email" id="correo"
+                            class="form-control mb-3" required>
+
+                        <label for="mensaje" class="form-label">
+                            Mensaje
+                        </label>
+                        <textarea id="mensaje"
+                            class="form-control mb-3"
+                            rows="4" required></textarea>
+
+                        <button type="submit" class="btn btn-danger">
+                            Enviar mensaje
+                        </button>
+
+                        <p id="respuesta" class="text-success mt-3"></p>
+
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- NOSOTROS -->
+        <section class="container my-5 text-center" id="nosotros">
+            <h2>Sobre VELOCITY</h2>
+            <p>
+                Somos un sitio dedicado al mundo de los autos deportivos,
+                donde exploramos modelos exclusivos, diseños innovadores
+                y las últimas tendencias del automovilismo.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-6">
+                    <h4>VELOCITY</h4>
+                    <p>La pasión por la velocidad.</p>
+                    <p>Correo: contacto@velocity.com</p>
+                </div>
+
+                <div class="col-md-6">
+                    <h5>Enlaces</h5>
+                    <a href="#inicio" class="text-white me-3">Inicio</a>
+                    <a href="#modelos" class="text-white me-3">Modelos</a>
+                    <a href="#contacto" class="text-white">Contacto</a>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <p class="text-center mb-0">
+                © 2026 VELOCITY. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT DE BOOTSTRAP LOCAL -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <!-- FUNCION DEL FORMULARIO -->
+    <script>
+        document.getElementById("formulario").addEventListener(
+            "submit", function(event) {
+                event.preventDefault();
+
+                document.getElementById("respuesta").textContent =
+                    "¡Gracias! Tu mensaje fue registrado en esta página.";
+
+                this.reset();
+            }
+        );
+    </script>
+
+</body>
+</html>

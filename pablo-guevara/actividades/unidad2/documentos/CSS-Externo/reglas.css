@@ -1,0 +1,28 @@
+/*Aquí se coloca reglas css
+Utilizando primeramente los selectores*/
+/*utilizamos selectores*/
+#titulo{
+    color: blue;
+}
+
+.p1{
+    background-color: aqua;
+    font-family: 'Courier New', Courier, monospace; /*tipo de fuente*/
+    font-size: large; /*tamaño de texto*/
+    font-style: italic; /*cursiva*/
+    font-weight: bold; /*negrita*/
+}
+h3{
+    color: rgb(255, 255, 255);
+    background-color: rgb(0, 0, 0);
+}
+#biografia{
+    background-color: rgb(120, 87, 87);
+}
+.listalogros{
+    background-color: rgb(120, 87, 87);
+}
+.aporte{
+    color: aliceblue;
+    background-color: black;
+}

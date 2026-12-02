@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formación Académica</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="index.html">Juan Pablo</a>
+
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li><a class="nav-link" href="index.html">Inicio</a></li>
+                <li><a class="nav-link" href="perfil.html">Perfil</a></li>
+                <li><a class="nav-link" href="experiencia.html">Experiencia</a></li>
+                <li><a class="nav-link active" href="formacion.html">Formación</a></li>
+                <li><a class="nav-link" href="proyectos.html">Proyectos</a></li>
+                <li><a class="nav-link" href="referencias.html">Referencias</a></li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+
+<header class="banner">
+    <div class="container">
+        <h1>Formación académica</h1>
+        <p>Mi preparación y aprendizaje en el área tecnológica.</p>
+    </div>
+</header>
+
+
+<section class="container py-5">
+
+    <div class="dato mb-4">
+
+        <h2>Universidad del Valle (Univalle)</h2>
+
+        <h5>Ingeniería de Sistemas</h5>
+
+        <p>
+            Actualmente curso la carrera de Ingeniería de Sistemas,
+            donde desarrollo conocimientos relacionados con la
+            programación, informática, redes, bases de datos
+            y tecnología.
+        </p>
+
+    </div>
+
+
+    <h2 class="mt-5 mb-4">Áreas de aprendizaje</h2>
+
+    <div class="accordion" id="formacion">
+
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#programacion">
+                    Programación
+                </button>
+            </h2>
+
+            <div id="programacion" class="accordion-collapse collapse show" data-bs-parent="#formacion">
+                <div class="accordion-body">
+                    Aprendizaje de lógica de programación,
+                    estructuras de control y desarrollo de
+                    programas utilizando C++, Python y JavaScript.
+                </div>
+            </div>
+        </div>
+
+
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#bases">
+                    Bases de datos
+                </button>
+            </h2>
+
+            <div id="bases" class="accordion-collapse collapse" data-bs-parent="#formacion">
+                <div class="accordion-body">
+                    Diseño de tablas, relaciones entre entidades,
+                    consultas SQL y administración de bases
+                    de datos con Oracle.
+                </div>
+            </div>
+        </div>
+
+
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#redes">
+                    Redes informáticas
+                </button>
+            </h2>
+
+            <div id="redes" class="accordion-collapse collapse" data-bs-parent="#formacion">
+                <div class="accordion-body">
+                    Estudio de direccionamiento IPv4 e IPv6,
+                    configuración de dispositivos y simulación
+                    de redes mediante Packet Tracer.
+                </div>
+            </div>
+        </div>
+
+
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#electronica">
+                    Electrónica y automatización
+                </button>
+            </h2>
+
+            <div id="electronica" class="accordion-collapse collapse" data-bs-parent="#formacion">
+                <div class="accordion-body">
+                    Aplicación de Arduino, sensores, LEDs,
+                    servomotores y componentes electrónicos
+                    en proyectos prácticos.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="bg-dark text-white text-center p-3">
+    © 2026 Pablo Guevara
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
