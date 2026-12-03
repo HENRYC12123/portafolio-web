@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portafolio | Programación Web I</title>
+  <link rel="stylesheet" href="assets/p3r.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">DWI<span>.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#actividades">Actividades</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="student-hero" id="sobre-mi">
+    <div class="container student-intro">
+      <a class="back-link" href="../index.html">← Volver al portafolio grupal</a>
+      <p class="eyebrow">PORTAFOLIO INDIVIDUAL</p>
+      <h1>Henry</h1>
+      <p class="lead">Estudiante de ingeniería de sistemas con conocimientos en C++, HTML, GitHub, JavaScript y Cisco Packet Tracer.</p>
+      <div class="skill-pills">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        <span>GitHub</span><span>Cisco Packet Tracer</span><span>C++</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" id="actividades">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">MI RECORRIDO</p>
+        <h2>Actividades y proyectos.</h2>
+        <p>Cada actividad incluye su descripción, evidencia y enlace a la versión funcional.</p>
+      </div>
+
+      <div class="activity-grid" id="activityGrid">
+
+        <script>
+          // ===== EDITA AQUÍ LAS ACTIVIDADES =====
+          // Solo se muestran las actividades de esta lista, en este orden.
+          // El número (01, 02, 03...) se pone solo según la posición: si quitas una,
+          // la siguiente ocupa su lugar. Para agregar una, añade una línea.
+          // carpeta:     carpeta de la actividad dentro de "actividades"
+          // etiqueta:    texto pequeño de arriba (ej. "SERVIDOR PROXY")
+          // titulo:      (opcional) título propio; si no lo pones sale "Primera actividad", etc.
+          // descripcion: párrafo de la tarjeta
+          // captura:     nombre de la imagen dentro de la carpeta img ("" si no hay)
+          // Si dejas etiqueta o descripcion vacías ("") se muestra el texto "pendiente".
+          const actividades = [
+            { carpeta: "actividad02", etiqueta: "TIPOS DE HOSTING", descripcion: "Investigación de hosting compartido, dedicado, VPS y Cloud, sus características, ventajas, desventajas y precios.", captura: "Captura.png" },
+            { carpeta: "actividad03", etiqueta: "SERVIDOR PROXY", descripcion: "Informe y exposición sobre un servidor Proxy.", captura: "captura.png" },
+            { carpeta: "actividad05", etiqueta: "CSS Y STYLE", descripcion: "En parrafos, colocar 3 chistes, aplicar reglas de color y fondo, 2 hipervinculos, pintar seleccionando por clase y una lista de 3 lenguajes de programacion, pintar cada lengu", captura: "captura.png" },
+            { carpeta: "actividad06", etiqueta: "Modelo de cajas", descripcion: "Hacer 3 cajas diferentes en html ", captura: "captura.png" },
+            { carpeta: "actividad08", etiqueta: "Creacion de cuentas", descripcion: "Crear cuentas de gitlab y github con nuestros correos y editar los perfiles", captura: "captura.png" },
+            { carpeta: "actividad09", etiqueta: "Repositorio GIT", descripcion: "Crear un repositarioa que hable sobre git y github con IA utilizando al menos 3 commits", captura: "captura.png" },
+            { carpeta: "actividad10", etiqueta: "Alternativas", descripcion: "Realizar un informe sobre 3 alternativas a Git y 3 a GitHub", captura: "captura.png" },
+            { carpeta: "actividad11", etiqueta: "BOOTSTRAP 1", titulo: "Practica de los diferentes usos que tiene BOOTSTRAP", descripcion: "", captura: "captura.png" },
+            { carpeta: "actividad12", etiqueta: "BOOTSTRAP 2", descripcion: "Practica del uso de grillas en BOOTSTRAP", captura: "captura.png" },
+            { carpeta: "actividad13", etiqueta: "BOOTSTRAP local", descripcion: "Uso de BOOTSTRAP descargandolo de forma local realizando un album con varias opciones", captura: "captura.png" },
+            { carpeta: "actividad16", etiqueta: "Repositorio compartido", descripcion: "Creacion de un repositorio compartido con un compañero que muestre 2 servicios diferentes", captura: "captura.png" }
+          ];
+          // ===== FIN DE LA ZONA EDITABLE =====
+
+          const ordinales = ["Primera", "Segunda", "Tercera", "Cuarta", "Quinta", "Sexta", "Séptima", "Octava", "Novena", "Décima",
+                             "Undécima", "Duodécima", "Decimotercera", "Decimocuarta", "Decimoquinta", "Decimosexta"];
+
+          actividades.forEach(function (act, i) {
+            const numero = String(i + 1).padStart(2, "0");
+            const titulo = act.titulo || (ordinales[i] || "Actividad " + numero) + " actividad";
+            const etiqueta = act.etiqueta || "EVIDENCIA POR AGREGAR";
+            const descripcion = act.descripcion || "Descripción pendiente de agregar.";
+            const imagen = act.captura
+              ? `<img src="actividades/${act.carpeta}/img/${act.captura}" alt="Actividad ${numero}" onerror="this.style.display='none';this.parentElement.classList.add('image-placeholder')">`
+              : "";
+
+            document.write(`
+              <article class="activity-card">
+                <div class="activity-image">
+                  ${imagen}
+                  <span class="placeholder-label">CAPTURA<br>POR AGREGAR</span>
+                  <span class="activity-number">${numero}</span>
+                </div>
+                <div class="activity-body">
+                  <div class="activity-meta">
+                    <span>${etiqueta}</span>
+                    <span>Programacion Web I</span>
+                  </div>
+                  <h3>${titulo}</h3>
+                  <p>${descripcion}</p>
+                  <a class="btn btn-outline"
+                    href="actividades/${act.carpeta}/index.html">
+                    Ver actividad ↗
+                  </a>
+                </div>
+              </article>
+            `);
+          });
+        </script>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Henry</span>
+      <a href="../index.html">Volver al inicio ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/p3r.js"></script>
+</body>
+</html>

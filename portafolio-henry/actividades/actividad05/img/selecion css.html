@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /*aqui codigo CSS*/
+        /*color:red;*/
+        /*utilizar un selector de etiqueta*/
+        h2{
+            color: green;
+            background-color: blueviolet;
+        }
+        #chistex{
+            color: brown;
+            background-color: yellow;
+        }
+        #chistey{
+            color: chocolate;
+            background-color: chartreuse;
+        }
+
+        /*3 chistes en parrafos, seleccionados por id*/
+        #chisteA{
+            color: white;
+            background-color: darkslateblue;
+        }
+        #chisteB{
+            color: black;
+            background-color: lightpink;
+        }
+        #chisteC{
+            color: darkgreen;
+            background-color: lightyellow;
+        }
+
+        /*2 hipervinculos, seleccionados por clase*/
+        .enlace-doc{
+            color: darkorange;
+        }
+        .enlace-repo{
+            color: teal;
+        }
+
+        /*lista de lenguajes: la clase pinta el estilo comun de la lista,
+        el id pinta el color individual de cada lenguaje*/
+        .lista-lenguajes{
+            font-weight: bold;
+            list-style-type: square;
+        }
+        #lenguajeC{
+            color: dodgerblue;
+        }
+        #lenguajePython{
+            color: goldenrod;
+        }
+        #lenguajeJS{
+            color: darkorange;
+        }
+    </style>
+</head>
+<body>
+    <!--aplicando CSS a nuestro HTML-->
+    <!--1: utilizando el atributo style-->
+    <!--2: utilizando a etiqueta style-->
+    <!--
+        ejm: color backgroundcolor.
+    -->
+    <h1 style="color: red; background-color: aqua;">Reglas CSS - Chistes de informatica</h1>
+
+    <p style="background-color: aquamarine;">
+        ¿Cuál es el colmo de un programador?
+        Que su pareja le diga que ponga la alarma.
+    </p>
+
+    <p style="color: navy; background-color: aqua;">
+        Dos programadores comentando una noticia del menéame: fallece una persona mientras
+        estudiaba en la biblioteca – ¿Qué estaba estudiando? – El API de Windows.
+    </p>
+
+    <p style="color: blue;">
+        ¿Por qué el programador siempre está tranquilo? Porque tiene mucha paciencia.
+    </p>
+
+    <p id="chistey">
+        Este es un Físico, un Mecánico y un Informático que van en un coche y de pronto
+        se para echando humo. El...
+    </p>
+
+    <h2>Chistes en el grupo C</h2>
+
+    <h2>Estos chistes no interrumpiran la clase</h2>
+
+    <p id="chistex">
+        Un programador de Microsoft que muere, y lógicamente va al infierno, y allí el
+        diablo le pregunta:- Como...
+    </p>
+
+    <!--tabla con los chistes, usando la misma etiqueta table de Code 2-->
+    <table border="1">
+        <tr>
+            <td style="color: maroon; background-color: burlywood;">chiste1</td>
+            <td style="color: maroon; background-color: burlywood;">chiste2</td>
+            <td style="color: maroon; background-color: burlywood;">chiste3</td>
+        </tr>
+        <tr>
+            <td style="color: maroon; background-color: burlywood;">chiste4</td>
+            <td style="color: maroon; background-color: burlywood;">chiste5</td>
+            <td style="color: maroon; background-color: burlywood;">chiste6</td>
+        </tr>
+    </table>
+
+    <!--en parrafos, 3 chistes, aplicar reglas de color y fondo seleccionando por id-->
+    <p id="chisteA">
+        Un programador entra a una tienda y pide 1024 caramelos. El vendedor le pregunta
+        por qué esa cantidad, y él responde: porque es un kilobyte de caramelos.
+    </p>
+    <p id="chisteB">
+        ¿Por qué los programadores prefieren el frío? Porque odian los bugs.
+    </p>
+    <p id="chisteC">
+        Mi código funciona y no sé por qué. Mi código no funciona y no sé por qué.
+    </p>
+
+    <!--2 hipervinculos, pintar seleccionando por clase-->
+    <a href="https://developer.mozilla.org/es/docs/Web/CSS" class="enlace-doc">Documentación de CSS (MDN)</a><br>
+    <a href="https://www.w3schools.com/html/" class="enlace-repo">Tutorial de HTML (W3Schools)</a>
+
+    <!--una lista de 3 lenguajes de programacion, pintar cada lenguaje de otro color, seleccionando por id y clase-->
+    <ul class="lista-lenguajes">
+        <li id="lenguajeC">C</li>
+        <li id="lenguajePython">Python</li>
+        <li id="lenguajeJS">JavaScript</li>
+    </ul>
+
+</body>
+</html>

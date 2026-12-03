@@ -1,0 +1,1 @@
+Guarda en esta carpeta la captura real de la actividad. Usa el nombre captura.png y actualiza la tarjeta del portafolio si cambias el nombre.
