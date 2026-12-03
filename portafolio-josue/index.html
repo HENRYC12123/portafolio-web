@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portafolio | Programación Web I</title>
+  <link rel="stylesheet" href="assets/css/bootstrap-local.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html">DWI<span>.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#actividades">Actividades</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="student-hero" id="sobre-mi">
+    <div class="container student-intro">
+      <a class="back-link" href="../index.html">← Volver al portafolio grupal</a>
+      <p class="eyebrow">PORTAFOLIO INDIVIDUAL</p>
+      <h1>Josué Berton Zambrana</h1>
+      <p class="lead">Estudiante de Ingeniería en Sistemas Informáticos.</p>
+      <div class="skill-pills">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        <span>Bootstrap</span><span>GitHub</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="section" id="actividades">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">MI RECORRIDO</p>
+        <h2>Actividades y proyectos.</h2>
+        <p>Cada actividad incluye su descripción, evidencia y enlace a la versión funcional.</p>
+      </div>
+
+      <div class="activity-grid" id="activityGrid">
+
+        <script>
+          // ===== EDITA AQUÍ EL TEXTO DE CADA TARJETA =====
+          // etiqueta:    texto pequeño de arriba (ej. "SERVIDOR PROXY")
+          // titulo:      título de la tarjeta
+          // descripcion: párrafo de la tarjeta
+          // captura:     nombre de la imagen dentro de la carpeta img ("" si no hay)
+          // Si dejas etiqueta o descripcion vacías ("") se muestra el texto "pendiente".
+          const actividades = {
+            1: { etiqueta: "PÁGINAS WEB E IP", titulo: "Primera actividad", descripcion: "Búsqueda de 15 páginas web y obtención de sus direcciones IP mediante comandos y capturas.", captura: "captura.png" },
+            2: { etiqueta: "HOSTING VPS Y CLOUD", titulo: "Segunda actividad", descripcion: "Informe grupal sobre hosting VPS y hosting Cloud: qué son, cómo funcionan, ventajas y diferencias.", captura: "Captura.png" },
+            3: { etiqueta: "SERVIDOR DE ALMACENAMIENTO", titulo: "Tercera actividad", descripcion: "Informe sobre un servidor de almacenamiento implementado con Samba en Ubuntu Server.", captura: "captura.png" },
+            4: { etiqueta: "CUESTIONARIOS DE SERVIDORES", titulo: "Cuarta actividad", descripcion: "Respuestas de los cuestionarios sobre tipos de servidores, como el servidor de base de datos y su función dentro de una red.", captura: "captura.png" },
+            5: { etiqueta: "TABLAS Y FORMULARIOS", titulo: "Quinta actividad", descripcion: "Práctica de tablas de datos y formularios en HTML.", captura: "Captura.png" },
+            6: { etiqueta: "REGLAS CSS", titulo: "Sexta actividad", descripcion: "Chistes de informática aplicando reglas CSS de color y fondo.", captura: "Captura.png" },
+            7: { etiqueta: "CSS EXTERNO", titulo: "Séptima actividad", descripcion: "Página HTML que aplica sus estilos desde una hoja CSS externa.", captura: "Captura.png" },
+            8: { etiqueta: "MODELO DE CAJAS", titulo: "Octava actividad", descripcion: "Ejemplos de cajas con HTML y CSS.", captura: "Captura.png" },
+            9: { etiqueta: "BOOTSTRAP", titulo: "Novena actividad", descripcion: "Práctica de componentes de Bootstrap, como formularios y ventanas modales.", captura: "Captura.png" },
+            10: { etiqueta: "MAQUETA DE BLOG", titulo: "Décima actividad", descripcion: "Maqueta de un blog hecha en clase, con columnas y secciones de título, menú y contenido.", captura: "Captura.png" },
+            11: { etiqueta: "BOOTSTRAP LOCAL", titulo: "Undécima actividad", descripcion: "Sitio sobre Dragon Ball con Bootstrap descargado de forma local, con menú de navegación y carrusel.", captura: "Captura.png" },
+            12: { etiqueta: "PÁGINA PROFESIONAL", titulo: "Duodécima actividad", descripcion: "Página web profesional personal hecha con Bootstrap, con secciones de experiencia y formación.", captura: "Captura.png" },
+            13: { etiqueta: "CUENTA DE GITHUB", titulo: "Decimotercera actividad", descripcion: "Creación de la cuenta de GitHub y edición del perfil.", captura: "Captura.png" },
+            14: { etiqueta: "GUÍA DE GIT Y GITHUB", titulo: "Decimocuarta actividad", descripcion: "Repositorio con una guía sobre Git y GitHub.", captura: "Captura.png" },
+            15: { etiqueta: "TRABAJO COLABORATIVO", titulo: "Decimoquinta actividad", descripcion: "Repositorio compartido con un compañero para trabajar de forma colaborativa.", captura: "Captura.png" },
+            16: { etiqueta: "ALTERNATIVAS A GIT Y GITHUB", titulo: "Decimosexta actividad", descripcion: "Investigación sobre alternativas a Git y GitHub: otros sistemas de control de versiones y plataformas de alojamiento de código.", captura: "Captura.png" }
+          };
+          // ===== FIN DE LA ZONA EDITABLE =====
+
+          for (const i of Object.keys(actividades).map(Number)) {
+            const numero = String(i).padStart(2, "0");
+            const act = actividades[i];
+            const etiqueta = act.etiqueta || "EVIDENCIA POR AGREGAR";
+            const descripcion = act.descripcion || "Descripción pendiente de agregar.";
+            const imagen = act.captura
+              ? `<img src="actividades/actividad${numero}/img/${act.captura}" alt="Actividad ${numero}" onerror="this.style.display='none';this.parentElement.classList.add('image-placeholder')">`
+              : "";
+
+            document.write(`
+              <article class="activity-card">
+                <div class="activity-image">
+                  ${imagen}
+                  <span class="placeholder-label">CAPTURA<br>POR AGREGAR</span>
+                  <span class="activity-number">${numero}</span>
+                </div>
+                <div class="activity-body">
+                  <div class="activity-meta">
+                    <span>${etiqueta}</span>
+                    <span>Programacion Web I</span>
+                  </div>
+                  <h3>${act.titulo}</h3>
+                  <p>${descripcion}</p>
+                  <a class="btn btn-outline"
+                    href="actividades/actividad${numero}/index.html">
+                    Ver actividad ↗
+                  </a>
+                </div>
+              </article>
+            `);
+          }
+        </script>
+
+      </div>
+
+      <div class="notice">
+        <strong>Antes de entregar:</strong>
+        agrega las capturas reales en las carpetas img, verifica los enlaces de vista previa y completa las actividades que falten.
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Josué Berton Zambrana</span>
+      <a href="../index.html">Volver al inicio ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

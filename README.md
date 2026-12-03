@@ -6,7 +6,7 @@ Portafolio grupal del semestre con los trabajos, prácticas y actividades de cad
 
 | Estudiante | Portafolio |
 | --- | --- |
-| Josué Berton Zambrana | `portafolio-josue.html` |
+| Josué Berton Zambrana | [`portafolio-josue/`](portafolio-josue/index.html) |
 | Guevara Pinto Juan Pablo | [`pablo-guevara/`](pablo-guevara/index.html) |
 | Henry Camacho Araoz | [`henry-camacho/`](henry-camacho/index.html) |
 
@@ -17,6 +17,10 @@ portafolio-web/
 ├── index.html            # Página principal con las tarjetas de los estudiantes
 ├── styles.css            # Estilos de la página principal
 ├── script.js             # Año actual, iniciales si falta la foto, animación de tarjetas
+├── portafolio-josue/     # Portafolio de Josué
+│   ├── index.html        # Portada + lista de actividades
+│   ├── assets/           # css/, js/ e img/perfil.jpg
+│   └── actividades/      # actividad01 … actividad16, cada una con index.html e img/
 ├── pablo-guevara/        # Portafolio de Juan Pablo
 └── henry-camacho/        # Portafolio de Henry
     ├── index.html        # Portada + lista de actividades
